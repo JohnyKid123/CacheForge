@@ -1,0 +1,24 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  cacheforge:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      CacheForge__L2__Provider: Redis
+      CacheForge__L2__RedisConnection: redis:6379
+      CacheForge__L1__MaxEntries: 10000
+      CacheForge__L1__EvictionPolicy: LRU
+    depends_on:
+      redis:
+        condition: service_healthy

@@ -1,0 +1,39 @@
+## .NET
+bin/
+obj/
+out/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+project.lock.json
+artifacts/
+
+## SQLite
+*.db
+*.db-shm
+*.db-wal
+cacheforge.db*
+
+## IDE
+.vs/
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Test / coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+## Logs
+*.log
+logs/
